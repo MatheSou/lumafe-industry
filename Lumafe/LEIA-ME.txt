@@ -1,0 +1,19 @@
+LUMAFE - SITE INSTITUCIONAL
+
+ARQUIVOS DO PROJETO
+- index.html: estrutura e textos das páginas/seções do site.
+- css/style.css: cores, fontes, espaçamentos, cartões e adaptação para celular.
+- js/script.js: menu mobile, máscara de telefone, contador de caracteres e formulário para WhatsApp.
+- imagens/logo-lumafe.webp: logotipo enviado para o projeto.
+
+COMO ABRIR
+1. Extraia a pasta LUMAFE.
+2. Mantenha a organização das pastas e arquivos.
+3. Abra o arquivo index.html em um navegador.
+
+CONTATO
+O telefone está configurado como (11) 93467-8358.
+O formulário prepara a mensagem e abre o WhatsApp para o visitante confirmar o envio.
+
+OBSERVAÇÃO
+O formulário não salva os dados em um banco de dados nem envia e-mail. Para este primeiro modelo, ele encaminha as informações digitadas para uma conversa no WhatsApp.

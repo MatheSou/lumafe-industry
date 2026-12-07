@@ -1,0 +1,14 @@
+
+{
+    "framework": null,
+    "buildCommand": "",
+    "outputDirectory": "public",
+    "cleanUrls": false,
+    "redirects": [
+        {
+            "source": "/",
+            "destination": "/triagem.html",
+            "permanent": false
+        }
+    ]
+}
