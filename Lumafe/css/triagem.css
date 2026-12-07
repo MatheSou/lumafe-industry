@@ -1,0 +1,544 @@
+/* =====================================================
+   LUMAFE | TELA DE PRÉ-TRIAGEM
+   Estilos independentes do CSS do site principal.
+   ===================================================== */
+:root {
+    --laranja: #f4b95f;
+    --laranja-forte: #e99d36;
+    --preto: #111111;
+    --painel: #191919;
+    --branco: #ffffff;
+    --cinza: #bcbcbc;
+    --borda: #3c3c3c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--preto);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--laranja);
+    outline-offset: 4px;
+}
+
+/* 1. Cabeçalho e área principal. */
+.triagem-topo,
+.triagem-final {
+    width: min(1260px, 92%);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.triagem-topo {
+    padding: 22px 0;
+}
+
+.triagem-logo {
+    display: block;
+    width: 205px;
+    height: 62px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.pular {
+    color: var(--cinza);
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.pular:hover,
+.triagem-final a:hover {
+    color: var(--laranja);
+}
+
+.triagem-layout {
+    width: min(1260px, 92%);
+    margin: 10px auto 20px;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    min-height: 650px;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* 2. Painel industrial e desenho técnico animado. */
+.painel-industrial {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 42px;
+    background: radial-gradient(ellipse at 60% 60%, #30251a 0%, #1b1b1b 50%, #101010 100%);
+    border-right: 1px solid var(--borda);
+}
+
+.sobretitulo,
+.etapa-legenda {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--laranja);
+}
+
+.ponto {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    display: inline-block;
+    background: var(--laranja);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 12px #f4b95f66;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(32px, 3.6vw, 53px);
+    line-height: 1.07;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+h1 em,
+h2 em {
+    color: var(--laranja);
+    font-style: normal;
+}
+
+.painel-texto p {
+    color: var(--cinza);
+    max-width: 350px;
+    font-size: 15px;
+}
+
+.desenho-tecnico {
+    width: 100%;
+    max-height: 315px;
+    margin: 15px 0;
+}
+
+.engrenagem-tecnica {
+    animation: girar 40s linear infinite;
+}
+
+@keyframes girar {
+    from {
+        transform: translate(240px, 165px) rotate(0deg);
+    }
+
+    to {
+        transform: translate(240px, 165px) rotate(360deg);
+    }
+}
+
+.painel-rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    color: var(--cinza);
+}
+
+/* 3. Painel de atendimento e indicador das etapas. */
+.painel-triagem {
+    padding: clamp(24px, 4vw, 55px);
+    background: #191919;
+    display: flex;
+    flex-direction: column;
+}
+
+.progresso-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    color: var(--cinza);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+#etapa-numero {
+    color: var(--laranja);
+    font-variant-numeric: tabular-nums;
+}
+
+.progresso {
+    display: flex;
+    gap: 7px;
+    margin: 12px 0 36px;
+}
+
+.progresso span {
+    flex: 1;
+    height: 4px;
+    border-radius: 6px;
+    background: #404040;
+    transition: background .25s;
+}
+
+.progresso span.ativo,
+.progresso span:first-child {
+    background: var(--laranja);
+}
+
+.etapa {
+    flex: 1;
+    animation: entrada .35s ease both;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    font-size: clamp(29px, 3.4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -1.3px;
+    margin: 12px 0;
+}
+
+.descricao {
+    color: var(--cinza);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+/* 4. Cartões de escolha da primeira etapa. */
+.opcao {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 18px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #222222;
+    color: var(--branco);
+    text-align: left;
+    margin-bottom: 13px;
+    transition: border-color .2s, background .2s, transform .2s;
+}
+
+.opcao:hover,
+.opcao:focus-visible {
+    border-color: var(--laranja);
+    background: #30281f;
+    transform: translateY(-2px);
+}
+
+.opcao-icone {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    border-radius: 9px;
+    color: var(--laranja);
+    background: #f4b95f18;
+}
+
+.opcao-icone svg {
+    width: 25px;
+    height: 25px;
+}
+
+.opcao-texto {
+    flex: 1;
+}
+
+.opcao strong {
+    display: block;
+    font-size: 17px;
+}
+
+.opcao small {
+    display: block;
+    color: var(--cinza);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.seta {
+    color: var(--laranja);
+    font-size: 23px;
+}
+
+/* 5. Seleção de serviço e urgência. Os radios continuam acessíveis. */
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.grade-opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.grade-opcoes label,
+.prioridades label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #222;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.35;
+    transition: background .2s, border-color .2s;
+}
+
+.grade-opcoes label:hover,
+.prioridades label:hover,
+label:has(input:checked) {
+    border-color: var(--laranja);
+    background: #30281f;
+}
+
+input[type="radio"] {
+    accent-color: var(--laranja);
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin: 0;
+}
+
+.prioridades {
+    display: grid;
+    gap: 10px;
+}
+
+.prioridades label {
+    padding: 15px;
+    gap: 12px;
+}
+
+.prioridades strong,
+.prioridades small {
+    display: block;
+}
+
+.prioridades strong {
+    font-size: 15px;
+}
+
+.prioridades small {
+    color: var(--cinza);
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.resumo {
+    margin-top: 19px;
+    border-left: 3px solid var(--laranja);
+    background: #232323;
+    padding: 10px 14px;
+}
+
+.resumo small,
+.resumo strong {
+    display: block;
+}
+
+.resumo small {
+    color: var(--laranja);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.resumo strong {
+    font-size: 14px;
+}
+
+/* 6. Navegação e rodapé da triagem. */
+.acoes-triagem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 8px;
+}
+
+.voltar {
+    background: transparent;
+    color: var(--cinza);
+    border: 0;
+    padding: 10px 0;
+}
+
+.avancar {
+    background: var(--laranja);
+    color: var(--preto);
+    font-weight: 800;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 20px;
+}
+
+.avancar:hover {
+    background: var(--laranja-forte);
+}
+
+.rodape-triagem {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--borda);
+    margin-top: 30px;
+    padding-top: 18px;
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+.triagem-final {
+    color: var(--cinza);
+    font-size: 11px;
+    padding: 10px 0 25px;
+    letter-spacing: .8px;
+}
+
+/* 7. Adaptação para celulares e preferências de acessibilidade. */
+@media (max-width: 850px) {
+    .triagem-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .painel-industrial {
+        padding: 26px;
+        border-right: 0;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .painel-industrial h1 {
+        font-size: 32px;
+        margin: 12px 0;
+    }
+
+    .desenho-tecnico,
+    .painel-rodape {
+        display: none;
+    }
+
+    .progresso {
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .triagem-topo {
+        padding: 12px 0;
+    }
+
+    .triagem-logo {
+        width: 145px;
+        height: 50px;
+    }
+
+    .pular {
+        font-size: 12px;
+    }
+
+    .painel-industrial {
+        padding: 22px;
+    }
+
+    .painel-industrial h1 {
+        font-size: 29px;
+    }
+
+    .painel-triagem {
+        padding: 22px;
+    }
+
+    .grade-opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .opcao {
+        padding: 16px 12px;
+        gap: 10px;
+    }
+
+    .opcao-icone {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .opcao strong {
+        font-size: 15px;
+    }
+
+    .triagem-final {
+        flex-wrap: wrap;
+    }
+
+    .avancar {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
